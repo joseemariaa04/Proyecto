@@ -1,16 +1,26 @@
 services:
-  # Define el servicio web
-  web:
-    build: .
+  webserver:
     container_name: webserver
+    build: .
     volumes:
-      - ./app:/var/www/html
+      - ./certs:/etc/letsencrypt:ro
+    restart: unless-stopped
     ports:
       - "80:80"
+      - "443:443"
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
     networks:
       - web_network
 
-  # Define el servicio de BD
   db:
     image: postgres
     container_name: database
@@ -23,18 +33,22 @@ services:
     networks:
       - web_network
     restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
-# Define el servicio de Dbeaver
   cloudbeaver:
-      image: dbeaver/cloudbeaver
-      container_name: dbeaver
-      ports:
-        - 8082:8978
-      volumes:
-        - dbeaver_data:/opt/cloudbeaver/workspace
-      networks:
-        - web_network
-      restart: always
+    image: dbeaver/cloudbeaver
+    container_name: dbeaver
+    ports:
+      - "8082:8978"
+    volumes:
+      - dbeaver_data:/opt/cloudbeaver/workspace
+    networks:
+      - web_network
+    restart: always
 
 volumes:
   dbeaver_data:
