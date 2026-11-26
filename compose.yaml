@@ -39,6 +39,21 @@ services:
       timeout: 5s
       retries: 10
 
+# Define el servicio de Frontend (Node.js + Vite)
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: frontend_vite
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "5173:5173" # Puerto nativo de Vite
+    networks:
+      - web_network
+    restart: always
+    command: sh -c "npm install && npm run build && tail -f /dev/null"
+
   cloudbeaver:
     image: dbeaver/cloudbeaver
     container_name: dbeaver
