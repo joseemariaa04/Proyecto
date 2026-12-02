@@ -4,6 +4,7 @@ services:
     build: .
     volumes:
       - ./certs:/etc/letsencrypt:ro
+      - ./app:/var/www/html
     restart: unless-stopped
     ports:
       - "80:80"
