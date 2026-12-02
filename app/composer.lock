@@ -6354,7 +6354,8 @@
                 "issues": "https://github.com/laravel/breeze/issues",
                 "source": "https://github.com/laravel/breeze"
             },
-            "time": "2026-05-14T16:54:25+00:00"
+            "time": "2026-05-14T16:54:25+00:00",
+            "published-time": "2026-05-19T18:41:25+00:00"
         },
         {
             "name": "laravel/pail",
@@ -8415,5 +8416,5 @@
         "php": "^8.3"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }

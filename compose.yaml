@@ -42,6 +42,7 @@ services:
 
 # Define el servicio de Frontend (Node.js + Vite)
   frontend:
+    user: "1000:1000"
     build:
       context: .
       dockerfile: Dockerfile.node
